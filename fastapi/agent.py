@@ -1,12 +1,12 @@
 from langchain_openai import ChatOpenAI
-from langchain_core.tools import Tool
+from langchain_core.tools import tool
 from langgraph.prebuilt import create_react_agent
 from dotenv import load_dotenv
 
 load_dotenv()
 
 
-@Tool
+@tool
 def read_note(filepath: str) -> str:
     """Read the contents of a text file"""
     try:
@@ -19,7 +19,7 @@ def read_note(filepath: str) -> str:
         return f"Error while reading file: '{str(e)}"
     
 
-@Tool
+@tool
 def write_note(filepath: str, content: str) -> str:
     """Write content to a text file. This will overwrite the file if it exists."""
     try:
@@ -37,7 +37,7 @@ SYSTEM_MESSAGE = (
     "Be concise and helpful."
 )
 
-llm = ChatOpenAI(model="gpt-4", temperature=0)
+llm = ChatOpenAI(model="gpt-4.1", temperature=0)
 agent = create_react_agent(llm, TOOLS, prompt=SYSTEM_MESSAGE)
 
 def run_agent(user_input: str) -> str:
@@ -51,4 +51,4 @@ def run_agent(user_input: str) -> str:
     except Exception as e:
         return f"Error: {str(e)}"
 
-run_agent("Hello how are you!")
+print(run_agent("Hello how are you!"))
